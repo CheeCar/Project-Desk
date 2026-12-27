@@ -1,0 +1,51 @@
+.setup-mode :is(.tabs,#filter,#create,#threadTools){display:none}
+.split-tools{display:flex;align-items:center;gap:4px;margin:0 0 6px;container-type:inline-size}
+.split-tools .co-summary{min-width:0;flex:1;margin:0;overflow:hidden}
+.wake-button{flex:none;white-space:nowrap;font-size:13px;color:var(--muted);padding:8px}
+.wake-button.on{color:var(--green);background:var(--hover)}
+.wake-roles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:3px;gap:3px;margin:12px 0;background:var(--hover);border-radius:10px}
+.wake-roles button{flex-wrap:wrap;gap:3px 7px;min-width:0;padding:7px 4px;font-size:13px;overflow-wrap:anywhere}
+.wake-roles [aria-pressed=true]{background:var(--card);font-weight:550;box-shadow:0 1px 4px var(--shadow)}
+.wake-roles:has(button:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}
+.wake-roles button{white-space:normal;line-height:1.25}
+.pair-targets .line span{flex:1;min-width:0;overflow-wrap:anywhere}
+.pair-targets .run-target{min-height:38px}
+.wake-usage{display:block;font-size:13px;font-variant-numeric:tabular-nums}
+@media(max-width:375px){.wake-roles button{flex-direction:column}.wake-roles:has(button:nth-child(3)){grid-template-columns:minmax(0,1.25fr) minmax(0,.88fr) minmax(0,1fr)}.wake-roles:has(button:nth-child(3)) button{padding-inline:2px;font-size:12px}}
+@container (max-width:390px){.split-tools .co-summary>.next{display:none}}
+@container (max-width:390px){.wake-button span{display:none}}
+.run-options,.run-pair{display:flex;gap:8px;flex-wrap:wrap;margin:9px 0}
+.run-options .action{font-size:13px}
+.run-pair label{margin:0;flex:1;min-width:110px}
+.run-info,.run-note{font-size:13px;line-height:1.55;color:var(--muted);margin:6px 0 12px;overflow-wrap:anywhere}
+.wake-permissions{color:var(--orange)}
+.lead-wake-options{min-width:0;overflow-wrap:anywhere}
+.wake-roles:has(button:nth-child(4)){grid-template-columns:repeat(2,minmax(0,1fr))}
+.report-worker select{display:block;width:100%;max-width:100%;min-width:0;margin-top:5px;text-overflow:ellipsis}
+.report-wake-options .wake-modes:has(button:nth-child(2):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.report-wake-options .wake-modes button{white-space:normal;min-height:32px}
+.lead-wake-options .wake-usage{font-weight:500;margin:6px 0;color:var(--muted)}
+.wake-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;padding:3px;border-radius:11px;background:var(--hover);margin:9px 0}
+.wake-modes button{min-width:0;font-size:13px;padding:7px 3px;overflow-wrap:anywhere}
+.wake-modes [aria-pressed=true]{background:var(--card);color:var(--blue);font-weight:550;box-shadow:0 1px 4px var(--shadow)}
+.lead-wake-options .run-info{margin:7px 0;font-size:12px}
+.lead-wake-save{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.lead-wake-save .ps-hint{flex:1 1 120px}
+.lead-wake-options .run-pair input,.lead-wake-options .run-pair select{font-size:13px;margin-top:5px}
+.run-targets{max-height:27vh;overflow:auto;border:1px solid var(--line);border-radius:10px;margin:6px 0 12px}
+.run-targets:empty{display:none}
+.run-targets .line,.run-targets .run-target{display:flex;gap:10px;align-items:center;margin:0;padding:9px 10px;font-weight:400;font-size:14px}
+.run-target:hover{cursor:pointer;background:var(--hover)}
+.run-target input[type=checkbox]{flex:none;width:16px;height:16px;margin:0;accent-color:var(--blue)}
+.run-target span,.run-task span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;flex:1}
+.run-targets small,.run-batches small{color:var(--muted);font-size:12px;font-weight:400}
+.run-batches{margin-bottom:8px}
+.run-batch{padding:5px 8px;border-bottom:1px solid var(--line)}
+.run-batch summary,.run-prompt summary{font-weight:550;cursor:pointer;font-size:13px;padding:6px 0}
+.run-batch summary small{float:right}
+.run-task{font-size:13px;width:100%;padding:6px;text-align:left}
+.run-task svg{width:13px;color:var(--muted)}
+.run-note{font-size:12px;margin:0 6px 4px;color:var(--orange)}
+.run-prompt pre{font-family:inherit;font-size:13px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 10px;background:var(--hover);padding:9px;border-radius:8px}
+.split-tools .pr-launch{white-space:nowrap;flex:none}
+@container (max-width:390px){.split-tools .pr-launch span{display:none}}

@@ -1,0 +1,20 @@
+{
+  "name": "desk-local",
+  "interface": {
+    "displayName": "Desk Local"
+  },
+  "plugins": [
+    {
+      "name": "project-desk",
+      "source": {
+        "source": "local",
+        "path": "./plugins/project-desk"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

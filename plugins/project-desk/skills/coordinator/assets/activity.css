@@ -1,0 +1,82 @@
+#alerts{position:relative}
+.da-badge{position:absolute;inset-inline-end:0;top:-5px;min-width:16px;padding:0 4px;line-height:16px;background:#2670cb;border-radius:10px;color:white;font-size:10px;font-variant-numeric:tabular-nums}
+#alerts:has(.da-badge)>svg{margin-top:6px}
+#slots{font-size:11px;font-variant-numeric:tabular-nums;padding:4px;white-space:nowrap}
+#slots svg{width:14px;height:14px}
+#slots.da-full,.da-retry .waiting,#desk-activity .waiting{color:var(--orange)}
+#desk-settings .ps-cap{background:var(--hover);border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-variant-numeric:tabular-nums}
+#desk-activity{width:min(490px,calc(100vw - 22px));height:min(630px,calc(100dvh - 54px));max-width:none;max-height:none;padding:0;font-size:13px}
+#desk-activity[open]{display:flex;flex-direction:column}
+.da-head{padding:14px 16px 9px 19px}
+.da-head strong{font-size:16px}
+.da-filter{display:flex;align-items:center;flex-wrap:wrap;gap:4px;border-bottom:1px solid var(--line);padding:0 12px 10px}
+.da-filter button{font-size:13px;white-space:nowrap}
+#toast .da-open{color:inherit;text-decoration:underline;text-underline-offset:3px;font-weight:600;padding:0 0 0 9px}
+#toast .da-open:hover{background:none}
+.da-recap-heading{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 7px}
+.da-recap-heading strong{font-size:14px}
+.da-gap{font-size:12px;color:var(--orange);margin-bottom:9px}
+.da-updates .da-text{display:grid;gap:2px}
+.da-updates .da-item{align-items:center;flex-wrap:wrap;margin:2px 0;padding-block:7px}
+.da-updates .da-item:disabled{cursor:default}
+.da-updates .da-item time{white-space:nowrap}
+.da-group{margin:6px 0 9px}
+.da-group>summary{cursor:pointer;border-radius:8px;color:var(--blue);padding:7px 10px;background:var(--hover);overflow-wrap:anywhere}
+.da-group .at-entry,.da-current .at-entry{font-size:13px}
+.da-current{margin-top:11px;border-top:1px solid var(--line)}
+.da-current .da-link{font-weight:600}
+.da-current .at-meta{flex-wrap:wrap}
+.da-filter [aria-pressed=true]{background:var(--active);font-weight:550}
+.da-scroll{overflow:auto;padding:0 17px 15px;overscroll-behavior:contain;flex:1;min-height:0;overflow-wrap:anywhere}
+.da-title{font-size:14px;font-weight:550;margin:18px 0 4px}
+.da-title button{font-size:13px}
+.da-meta,.da-quiet,.da-status{font-size:12px;color:var(--muted);line-height:1.55;font-weight:400}
+.da-quiet{text-align:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.da-options{margin:18px 0 0;justify-content:center;flex-wrap:wrap}
+.da-status:not(:empty){padding:10px 18px;color:var(--orange);border-top:1px solid var(--line)}
+.da-retry{border-radius:11px;background:var(--hover);padding:10px 14px;margin-top:10px}
+.da-buttons{flex-wrap:wrap;justify-content:flex-end;margin-top:8px}
+.da-buttons:empty{display:none}
+.da-link{margin:12px 0 0;width:100%;background:var(--hover);padding:10px}
+.da-empty{padding:90px 6px;text-align:center;color:var(--muted);font-size:15px;line-height:2}
+.da-empty svg{width:27px;height:27px}
+.da-entry{border-bottom:1px solid var(--line);gap:3px;padding:4px 0}
+.da-item{flex:1;min-width:0;display:flex;align-items:flex-start;text-align:left;gap:11px;padding:12px 7px;width:100%}
+.da-item:disabled{opacity:.85;background:transparent}
+.da-item svg{margin-top:2px;color:var(--muted)}
+.da-text{flex:1;min-width:0;line-height:1.65}
+.da-text .da-meta{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.da-new .da-text>span{font-weight:550}
+.da-new .da-item svg{color:var(--blue)}
+.da-new .da-text>span:after{content:'';display:inline-block;width:6px;height:6px;margin:0 5px 2px;border-radius:50%;background:#317eda}
+@media(max-width:402px){footer{padding-inline:8px;gap:3px}.da-filter button{padding:5px;font-size:12px}}
+@media(max-width:345px){#slots svg,#status svg{display:none}#lead a{padding-inline:2px}}
+
+/* The bell and task shortcut share one inbox. The selected pane owns scrolling. */
+#desk-activity{width:min(600px,calc(100vw - 16px));height:min(720px,calc(100dvh - 20px));overflow:hidden;container-type:inline-size}
+#desk-activity .da-head{padding:10px 12px 8px 16px}
+#desk-activity .da-filter{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:0 10px 8px}
+#desk-activity .da-filter button{min-height:32px;white-space:normal;padding:4px;font-size:13px;overflow-wrap:anywhere}
+#desk-activity .da-filter button:nth-child(n+4){font-size:12px;color:var(--muted)}
+#desk-activity .da-filter button:nth-child(5){grid-column:span 2}
+#desk-activity .da-pending{display:flex;flex-direction:column;padding:0;min-height:0;overflow:hidden}
+.da-pending .at-filters{padding:6px 10px;flex:none}
+.da-pending .at-filters button{min-height:30px;font-size:12px;white-space:normal}
+.da-pending .da-entry .at-entry{flex:1;min-width:0}
+.da-badge.needs{background:var(--accent);color:var(--bg)}
+.da-tools{margin-top:8px;flex-wrap:wrap}
+.da-tools button,.da-more{min-height:32px;color:var(--blue)}
+.da-more{width:100%}
+.da-item .da-preview{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;white-space:pre-wrap;unicode-bidi:plaintext}
+.da-item .da-text .da-meta{white-space:normal;overflow-wrap:anywhere}
+.da-row time,.da-item time{font-size:12px;flex:none}
+.da-scroll .da-title{flex-wrap:wrap}
+.da-scroll .da-title .link{min-height:28px}
+.da-scroll .da-quiet{line-height:1.5}
+.da-pending .at-meta{flex-wrap:wrap}
+.at-original>.link{display:inline-flex;align-items:center;min-height:32px;gap:4px;margin:0 10px;white-space:normal}
+@container (max-width:380px){
+  #desk-activity .da-filter button{padding-inline:2px;font-size:12px}
+  .da-item{padding-inline:2px;gap:6px}
+  .da-pending .at-filters button{flex-direction:column;gap:0}
+}

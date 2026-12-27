@@ -1,0 +1,86 @@
+/* The settings page stays mounted below the environment and handover dialogs. */
+#desk-settings .env-settings .ps-row{flex-wrap:wrap;gap:7px 12px}
+#desk-settings .env-settings .ps-label{flex:1 1 180px}
+.env-controls,.env-row,.env-actions{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+.env-controls{flex:none;max-width:100%}
+.env-tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.env-recovery:not(:empty){margin-top:12px;color:var(--orange)}
+#desk-settings .env-recovery+.ps-row{margin-top:16px}
+#desk-settings .env-settings button{min-height:32px;max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.env-hint{color:var(--muted);font-size:12px;line-height:1.6;margin-top:5px}
+.env-impact{display:block;margin-bottom:8px;line-height:1.5;overflow-wrap:anywhere}
+#desk-settings .env-settings>.env-hint{margin-top:13px}
+#desk-environment{--pad:20px;width:min(596px,calc(100vw - 24px));max-height:calc(100dvh - 32px);max-width:none;overflow:hidden;padding:0;font-size:13px;line-height:1.6;overflow-wrap:anywhere}
+#desk-environment[open]{display:flex;flex-direction:column}
+#desk-environment .env-head{flex:none;padding:10px 12px 10px var(--pad);border-bottom:1px solid var(--line)}
+#desk-environment strong{font-size:16px;font-weight:600}
+#desk-environment b{font-size:14px;font-weight:550}
+.env-body{padding:0 var(--pad);overflow:auto;min-height:0;overscroll-behavior:contain;outline-offset:-3px}
+#desk-environment [inert]{opacity:.64}
+.env-actions{justify-content:flex-end;padding:11px var(--pad);border-top:1px solid var(--line);flex:none}
+.env-status{padding:9px var(--pad);font-size:12px;background:var(--hover);overflow:auto;max-height:26dvh}
+.env-status:empty,.env-actions:empty{display:none}
+.env-block{display:block;padding:14px 0;margin:0}
+.env-block+.env-block{border-top:1px solid var(--line)}
+.env-fold{padding:3px 0;overflow-wrap:anywhere}
+.env-fold>summary{cursor:pointer;line-height:1.5;padding:6px 0;min-height:32px}
+.env-fold[open]{padding-bottom:10px}
+.env-fold+.env-fold{border-top:1px solid var(--line)}
+.env-check{display:inline-flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap;width:calc(100% - 24px);vertical-align:top;font-weight:550}
+.env-search{padding-top:14px}
+.env-search button{min-height:32px}
+.env-row{justify-content:space-between}
+.env-row b,.env-acceptance{unicode-bidi:plaintext}
+.env-tag{font-size:12px;font-weight:500;border-radius:6px;background:var(--hover);color:var(--muted);padding:2px 7px}
+.env-tag.ok{color:var(--green)}
+.env-tag.warn{color:var(--orange)}
+.env-tag.error,.env-error{color:#ac302a}
+.env-advice{font-size:12px;margin-top:4px}
+#desk-environment code{display:block;white-space:pre-wrap;font-size:12px}
+#desk-environment textarea{margin-top:10px;max-height:46dvh;font:12px/1.65 ui-monospace,monospace;unicode-bidi:plaintext;overflow-wrap:anywhere}
+#desk-environment textarea.env-cloud-request{display:block;width:100%;box-sizing:border-box;min-width:0;font:inherit;white-space:pre-wrap;resize:vertical}
+#desk-environment .env-actions button{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.env-choice{display:flex;align-items:flex-start;gap:10px;cursor:pointer}
+.env-choice input{flex:none;width:16px;height:16px;margin:4px 0 0;padding:0;accent-color:var(--blue);cursor:pointer}
+.env-task{min-width:0;flex:1}
+.env-acceptance{white-space:pre-wrap;margin-top:5px}
+.env-choice:has(:disabled),.env-choice input:disabled{color:var(--muted);cursor:default}
+.env-detail{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 9px}
+.env-detail code{margin:0;overflow-wrap:anywhere;user-select:all}
+.env-detail{padding-block:3px}
+.env-destination,.env-code{display:block;margin:8px 0 0}
+#desk-environment .env-code{font:13px/1.5 ui-monospace,monospace;padding:6px 8px;width:100%;min-width:0;box-sizing:border-box;border-radius:7px;border:1px solid var(--line);color:inherit;background:var(--panel,transparent)}
+#desk-environment .env-search .env-code{flex:1 1 196px;margin:0}
+.env-block>label.env-choice{margin-top:10px}
+.env-block.env-choice{cursor:pointer}
+.env-list{margin-top:12px;padding:8px 0;border-block:1px solid var(--line)}
+.env-list summary,.env-title{min-height:30px;font-size:13px;font-weight:600;line-height:1.6}
+.env-list summary{cursor:pointer}
+.env-title{margin:15px 0 0}
+#desk-environment .env-jump{display:block;white-space:normal;text-overflow:clip;text-align:start;overflow-wrap:anywhere;max-width:100%;min-height:30px}
+#desk-environment .env-block .action{margin-top:7px}
+#desk-environment label.env-choice{min-height:30px}
+#desk-environment .env-task{overflow-wrap:anywhere}
+#desk-settings .env-controls{flex-shrink:1}
+@media(prefers-color-scheme:dark){.env-tag.error,.env-error{color:#ff958c}}
+@media(max-width:554px){
+  #desk-environment{--pad:14px;width:calc(100vw - 12px);max-height:calc(100dvh - 18px)}
+  #desk-environment .env-head{padding:8px var(--pad)}
+  .env-actions{padding:10px var(--pad)}
+  .env-block{padding:12px 0}
+  #desk-settings .env-settings .env-controls{width:100%}
+  #desk-settings .env-settings .env-controls:has(.ps-switch){width:auto}
+  #desk-settings .env-settings .env-controls button,.env-tools button{flex:1 1 auto}
+}
+#desk-environment .env-block textarea{box-sizing:border-box;display:block;width:100%;min-width:0;resize:vertical}
+#desk-environment .env-block code{overflow-wrap:anywhere;unicode-bidi:plaintext}
+#desk-environment select.env-code{min-height:34px;text-overflow:ellipsis}
+#desk-environment .env-local-name{display:block;unicode-bidi:plaintext;overflow-wrap:anywhere;margin-top:10px}
+#desk-environment .env-file-row .env-task{flex-basis:145px;overflow-wrap:anywhere}
+#desk-environment .env-file-row .action{margin-top:0;min-height:32px}
+#desk-environment .env-actions{max-height:35dvh;overflow:auto}
+#desk-environment .env-code[hidden]{display:none}
+
+.launch-model{flex-wrap:wrap;overflow-wrap:anywhere}
+.launch-model button.link,.compose-pop button.compose-setup{white-space:normal;overflow-wrap:anywhere;min-height:32px}
+#desk-environment .env-check .env-tag{white-space:normal;max-width:100%}

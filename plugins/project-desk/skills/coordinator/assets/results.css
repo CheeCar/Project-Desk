@@ -1,0 +1,36 @@
+.rs-launchers{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.rs-launchers>.at-launch{width:auto;min-width:0;flex:1 1 148px}
+.rs-launch{gap:5px;white-space:nowrap;font-size:13px;font-weight:550;padding:9px 8px;margin-bottom:3px}
+.rs-launch>.done,.rs-outcome{color:var(--green)}
+.rs-launch>.next{color:var(--muted);width:14px}
+#desk-results{width:min(520px,calc(100vw - 20px));max-width:none;padding:0;max-height:calc(100dvh - 32px);overflow:hidden}
+#desk-results[open]{display:flex;flex-direction:column}
+.rs-heading{padding:12px 12px 8px 18px}
+.rs-tabs,.rs-actions{display:flex;flex-wrap:wrap;gap:5px}
+.rs-tabs{padding:0 10px 10px;border-bottom:1px solid var(--line)}
+.rs-tabs button{color:var(--muted);font-size:13px}
+.rs-tabs [aria-pressed=true]{background:var(--hover);color:var(--fg);font-weight:550}
+.rs-list{min-height:0;max-height:62dvh;overflow:auto;overscroll-behavior:contain;padding:0 16px;overflow-wrap:anywhere}
+.rs-item{padding:12px 0}
+.rs-item+.rs-item{border-top:1px solid var(--line)}
+.rs-item summary{cursor:pointer;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+.rs-item summary::-webkit-details-marker{display:none}
+.rs-title{font-size:14px;font-weight:550;line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;unicode-bidi:plaintext}
+.rs-meta,.rs-kind{font-size:12px;line-height:1.55;color:var(--muted)}
+.rs-kind{flex-wrap:wrap;gap:4px}
+.rs-outcome{font-weight:550}
+.rs-kind:after{content:'▸';flex:none;font-size:13px}
+.rs-item[open] .rs-kind:after{content:'▾'}
+#desk-results .rs-search{width:calc(100% - 24px);margin:0 12px 8px;height:34px;font-size:13px}
+.rs-warning:not(:empty){max-height:22dvh;overflow:auto;padding:8px 14px;background:var(--hover);font-size:13px;overflow-wrap:anywhere}
+.rs-stale-title{white-space:pre-wrap}
+.rs-item[open] .rs-title{display:block;overflow-wrap:anywhere}
+.rs-tabs button,.rs-item .link{min-width:30px;min-height:30px}
+.rs-note{max-height:17dvh;overflow:auto}
+.rs-item>.rs-meta{margin-top:10px}
+.rs-text{margin:4px 0 10px;white-space:pre-wrap;unicode-bidi:plaintext}
+.rs-item .link{font-size:13px;white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left;justify-content:flex-start;padding:6px 4px}
+.rs-actions{margin:6px 0 0}
+.rs-document{max-height:32dvh;overflow:auto}
+.rs-note{border-top:1px solid var(--line);padding:10px 16px}
+@media(max-width:400px){.rs-heading{padding-left:12px}.rs-tabs{gap:2px}.rs-tabs button{font-size:12px;padding:5px 6px}.rs-list{padding:0 12px}.rs-launch{padding-inline:5px}}

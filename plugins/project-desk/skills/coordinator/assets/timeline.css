@@ -1,0 +1,43 @@
+.thread-exchange,.thread-join{margin:17px 0;color:var(--muted);font-size:13px;line-height:1.65;overflow-wrap:anywhere}
+.thread-exchange{scroll-margin:10px}
+.thread-exchange>summary{display:flex;align-items:center;gap:6px;cursor:pointer;width:fit-content;max-width:100%;list-style:none;padding:3px 0;border-radius:4px;min-height:28px}
+.thread-exchange>summary>span:first-child{min-width:0}
+.thread-exchange>summary svg{flex:none}
+.thread-exchange>summary::-webkit-details-marker{display:none}
+.thread-exchange>summary:hover{color:var(--fg)}
+.thread-exchange>summary>svg{width:14px;height:14px;transform:rotate(-90deg)}
+.thread-exchange[open]>summary>svg{transform:none}
+.exchange-status{padding:1px 6px;font-size:11px;border-radius:6px;color:var(--blue);background:var(--hover);flex:none;max-width:48%}
+.thread-direct{margin:10px 0;min-width:0}
+.thread-direct>.exchange-head{width:100%;padding:0;gap:3px;font-size:12px}
+.exchange-head .link{padding:0 2px;min-height:28px;color:inherit;gap:2px}
+.exchange-head .link:hover{color:var(--blue)}
+.exchange-head .exchange-peer,.exchange-head>.exchange-name{min-width:0;margin-right:auto;font-weight:500}
+.exchange-head .exchange-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.exchange-head time,.exchange-head .exchange-reference{white-space:nowrap;flex:none;font-size:11px}
+.exchange-head .exchange-details{width:28px;flex:none;justify-content:center}
+.exchange-head .exchange-details svg{width:16px;height:16px}
+.exchange-head .exchange-peer svg{width:12px;height:12px}
+.exchange-facts{display:flex;gap:2px 10px;flex-wrap:wrap;font-size:11px;padding-top:3px}
+.exchange-text,.exchange-preview{white-space:pre-wrap;overflow-wrap:anywhere;min-width:0}
+.exchange-text{font-size:14px;color:var(--fg)}
+.exchange-long summary{cursor:pointer;min-height:28px;list-style:none}
+.exchange-long summary::-webkit-details-marker{display:none}
+.exchange-more,.exchange-less,.exchange-reference{color:var(--blue);font-size:12px;min-height:28px}
+.exchange-more{display:block}
+.exchange-long[open] .exchange-more,.exchange-long[open] .exchange-preview,.exchange-long:not([open]) .exchange-less{display:none}
+.exchange-delivery{font-size:11px;margin-top:2px}
+.exchange-history .thread-exchange{padding-top:8px;margin-top:8px;border-top:1px solid var(--line)}
+.exchange-history>button,.chat-meta .all-exchanges{font-size:12px;min-height:28px}
+.exchange-source{margin:4px 0 8px;padding-left:9px;border-left:2px solid var(--line);white-space:pre-wrap}
+.thread-exchange section{margin:10px 0 14px}
+.thread-exchange .message-text{color:color-mix(in srgb,var(--muted) 85%,var(--fg))}
+.exchange-meta,.exchange-links{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 10px;font-size:11px;margin-bottom:3px}
+.exchange-meta span:first-child{font-size:12px;font-weight:500}
+.exchange-links .link{color:inherit;max-width:100%;text-align:left;text-decoration:underline;text-underline-offset:3px;padding:1px 0;border-radius:2px;font-size:12px}
+.exchange-links svg{width:13px;height:13px}
+.thread-join{display:flex;align-items:center;text-align:center;gap:10px}
+.thread-join code{border-radius:5px;background:var(--hover);padding:2px 4px;font-size:.94em}
+.thread-join:before,.thread-join:after{content:"";flex:1;min-width:25px;height:6px;background:radial-gradient(9px 4px at 50% 0,transparent 44%,var(--line) 50% 67%,transparent 77%) 0 3px/22px 6px repeat-x,radial-gradient(9px 4px at 50% 100%,transparent 44%,var(--line) 50% 67%,transparent 77%) 11px -3px/22px 6px repeat-x}
+.chat-meta{flex-wrap:wrap}
+.chat-meta .jump-exchange{font-size:12px;color:var(--muted);padding-inline:3px}

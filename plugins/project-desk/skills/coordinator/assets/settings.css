@@ -1,0 +1,174 @@
+/* Settings dialog only. Keep navigation and the draft controls outside the scroll area. */
+#desk-settings{width:min(1000px,calc(100vw - 12px));height:min(756px,calc(100dvh - 16px));max-width:none;max-height:none;padding:0;overflow:hidden;--pad:clamp(12px,2.5vw,17px);font-size:.875rem}
+#desk-settings[open]{display:flex;flex-direction:column}
+#desk-settings [inert]{opacity:.66}
+#desk-settings .ps-header{padding:11px 16px 11px var(--pad);border-bottom:1px solid var(--line);flex:none;gap:5px}
+#desk-settings .ps-header strong{font-size:16px;font-weight:600}
+#desk-settings .ps-dirty{font-size:12px;color:var(--muted);margin-right:4px}
+#desk-settings .ps-shell{min-height:0;flex:1;display:flex;flex-direction:column;align-items:center}
+#desk-settings .ps-nav{display:grid;grid-template-columns:repeat(4,auto);grid-auto-rows:max-content;align-content:start;flex:none;width:100%;max-width:710px;padding:4px 6px 0;max-height:42%;overflow:auto;border-bottom:1px solid var(--line)}
+#desk-settings .ps-nav button{min-width:0;min-height:34px;gap:4px;padding:6px 4px;color:var(--muted);font-size:.8125rem;font-weight:550;white-space:normal;overflow-wrap:anywhere;border-radius:6px 6px 0 0;outline-offset:-2px}
+#desk-settings .ps-nav button[aria-selected=true]{box-shadow:inset 0 -2px var(--blue);color:var(--blue)}
+#desk-settings .ps-shell[data-columns="8"] .ps-nav{grid-template-columns:repeat(8,auto)}
+#desk-settings .ps-shell[data-columns="2"] .ps-nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+#desk-settings .ps-shell[data-columns="1"]{flex-direction:row;align-items:stretch;justify-content:center}
+#desk-settings .ps-shell[data-columns="1"] .ps-nav{width:198px;max-height:100%;border-bottom:0;border-inline-end:1px solid var(--line);grid-template-columns:1fr;padding:16px 12px;gap:4px}
+#desk-settings .ps-shell[data-columns="1"] button[role=tab]{justify-content:flex-start;padding-inline:12px}
+#desk-settings .ps-shell .ps-nav.ps-measure button{width:max-content;max-width:none;white-space:nowrap;padding-inline:4px}
+#desk-settings .ps-role{display:grid;gap:4px;background:var(--hover);font-size:13px;border-radius:10px;padding:12px;margin-top:12px}
+#desk-settings .ps-role strong{font-size:14px}
+#desk-settings .ps-record .link{color:var(--blue);margin-top:8px}
+#desk-settings .ps-memory-count:not(:empty){font-size:11px;color:var(--blue);background:var(--hover);border-radius:6px;padding:1px 5px;font-variant-numeric:tabular-nums}
+#desk-settings .ps-memory-count:empty{display:none}
+#desk-settings .ps-content{min-width:0;min-height:0;flex:1;display:flex;flex-direction:column;width:100%;max-width:710px}
+#desk-settings .ps-page{min-height:0;overflow:auto;flex:1;overscroll-behavior:contain;padding:0 var(--pad) 18px;overflow-wrap:anywhere;outline-offset:-3px}
+#desk-settings .ps-heading{padding-top:17px;margin-bottom:5px}
+#desk-settings .ps-heading .ico{margin-left:-6px}
+#desk-settings .ps-heading strong{font-size:16px;font-weight:600}
+#desk-settings .ps-group{padding:17px 0}
+#desk-settings .ps-section-heading{font-size:14px;margin:14px 0 0;line-height:1.4;overflow-wrap:anywhere}
+#desk-settings .ps-fold>summary{line-height:1.5;padding-block:5px;cursor:pointer;overflow-wrap:anywhere}
+#desk-settings .env-settings>.ps-fold{margin-top:13px}
+#desk-settings .lc-settings .ps-group>.ps-title{font-size:14px;font-weight:600}
+#desk-settings .ps-group+.ps-group,#desk-settings .ps-fold{border-top:1px solid var(--line)}
+#desk-settings .ps-title{font-size:14px;font-weight:550;line-height:1.5}
+#desk-settings .ps-hint{display:block;font-size:13px;color:var(--muted);line-height:1.55;margin-top:4px;font-weight:400}
+#desk-settings .ps-row{display:flex;align-items:center;gap:11px;margin:0}
+#desk-settings .ps-row+.ps-row{margin-top:16px}
+#desk-settings .ps-row>button,#desk-settings .ps-row>small{white-space:nowrap;flex:none}
+#desk-settings .ps-row .link,#desk-settings .ps-group .link,#desk-settings .ps-status .link{color:var(--blue)}
+#desk-settings .ps-row{flex-wrap:wrap}
+#desk-settings .ps-label{flex:1 1 188px;min-width:0;text-align:left;overflow-wrap:break-word}
+#desk-settings .ps-row>select{width:auto;min-width:94px;max-width:100%;flex:0 0 auto;margin:0 0 0 auto;cursor:pointer}
+#desk-settings .ps-row>.ps-language{margin-inline:auto 0;max-width:min(100%,24em);text-overflow:ellipsis}
+#desk-settings .ps-header strong,#desk-settings .ps-row .ps-title{overflow-wrap:anywhere}
+#desk-settings .ps-row>.ps-switch{margin-left:auto}
+#desk-settings .ps-row>button{max-width:100%;white-space:normal}
+#desk-settings .ps-row>button,#desk-settings .ps-row .link{min-height:30px;min-width:28px}
+#desk-settings .ps-fold>.ps-row>small{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+#desk-settings .ps-scope-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:3px 10px}
+#desk-settings .ps-scope-state{font-size:12px;font-weight:400;color:var(--muted)}
+#desk-settings .ps-scope-state[data-on=true]::before{content:'';display:inline-block;width:7px;height:7px;background:var(--green);border-radius:50%;vertical-align:1px;margin-right:5px}
+#desk-settings .ps-manage{font-size:13px;color:var(--blue);gap:3px;padding-inline:6px}
+#desk-settings .ps-manage svg{width:14px;height:14px}
+#desk-settings .ps-manage[aria-expanded=true] svg{transform:rotate(90deg)}
+#desk-settings .ps-scope-drawer{margin-top:14px;padding:14px 0 0;border-top:1px solid var(--line)}
+#desk-settings .ps-scope-drawer .ps-title{font-weight:500;font-size:13px}
+#desk-settings .ps-scope-drawer .ps-hint{font-size:12px}
+#desk-settings .ps-scope-help summary{padding-block:6px}
+#desk-settings .ps-scope-control{display:flex;margin-left:auto;padding:3px;background:var(--hover);border-radius:10px}
+#desk-settings .ps-scope-control:empty{display:none}
+#desk-settings .ps-scope-control button{min-width:58px;color:var(--muted);font-size:13px}
+#desk-settings .ps-scope-control button:hover{background:var(--active);color:var(--fg)}
+#desk-settings .ps-scope-control button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002;color:var(--fg);font-weight:550}
+#desk-settings .ps-scope-help{margin-top:5px;color:var(--blue);font-size:12px}
+#desk-settings .ps-scope-help pre{color:var(--fg);margin:6px 0 0}
+#desk-settings .ps-models{container-type:inline-size}
+#desk-settings .ps-model-heading{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:2px 10px}
+#desk-settings .ps-model-heading .link{padding:0;font-size:12px}
+#desk-settings .ps-model-fields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr);gap:10px;margin:12px 0 6px}
+@container (max-width:480px){
+  #desk-settings .ps-model-fields{grid-template-columns:minmax(0,1fr)}
+}
+#desk-settings .ps-model-fields label{min-width:0;margin:0;font-weight:500}
+#desk-settings .ps-model-fields select{min-width:0;max-width:100%;font:inherit;font-weight:400;padding:8px 9px;text-overflow:ellipsis;cursor:pointer}
+#desk-settings .ps-model-fields select:disabled{color:var(--muted);background:var(--hover);cursor:default}
+#desk-settings .ps-batch-note{color:var(--orange);margin-bottom:6px}
+@container (max-width:395px){
+  #desk-settings .ps-model-fields{grid-template-columns:minmax(0,1fr);gap:9px}
+}
+#desk-settings .ps-row>.ps-label:only-child{flex-basis:100%}
+#desk-settings .ps-label small{display:block;line-height:1.5;margin-top:3px}
+#desk-settings textarea,#desk-settings input:not([type=checkbox]){width:100%;font-size:14px;padding:10px 12px;line-height:1.6;border-color:transparent;background:var(--hover);border-radius:9px;min-width:0;margin-top:9px}
+#desk-settings textarea{min-height:72px;max-height:46dvh}
+#desk-settings :is(textarea,input):focus-visible{outline:2px solid var(--blue)}
+#desk-settings .ps-name{display:flex;align-items:center;gap:2px;background:var(--hover);border-radius:9px;padding:3px;margin-top:8px}
+#desk-settings .ps-name input:not([type=checkbox]){padding:5px 8px;background:transparent;margin:0}
+#desk-settings .ps-name .ps-icon{padding:6px;gap:4px;background:var(--active);color:var(--blue)}
+#desk-settings .ps-icon .down{width:12px}
+#desk-settings .ps-palette{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
+#desk-settings .ps-palette .ico[aria-pressed=true]{color:var(--blue);background:var(--active)}
+#desk-settings .ps-counter{display:block;text-align:right;margin-top:5px;font-variant-numeric:tabular-nums}
+#desk-settings .ps-fold{padding:12px 0}
+#desk-settings summary{cursor:pointer;line-height:1.8}
+#desk-settings .ps-fold>summary{font-weight:550;font-size:13px}
+#desk-settings .ps-fold>.ps-row{margin:12px 0 3px}
+#desk-settings .ps-record{margin:10px 0 0 13px}
+#desk-settings .ps-record .ps-hint{font-size:12px;margin:1px 0 0 14px}
+#desk-settings .ps-history>.link{margin-top:6px;padding-inline:0}
+#desk-settings .ps-history-step{border-left:2px solid var(--line);padding:4px 10px;margin:10px 0;font-size:13px}
+#desk-settings .ps-history-step .link{max-width:100%;overflow-wrap:anywhere;text-align:left;white-space:normal;padding-inline:0}
+#desk-settings .ps-history-step .ps-hint{font-size:12px;margin-top:2px}
+#desk-settings pre{max-height:32dvh;overflow:auto;padding:11px;unicode-bidi:plaintext}
+#desk-settings .ps-diff pre{margin-bottom:0}
+#desk-settings .ps-add,#desk-settings .ps-on{color:var(--green)}
+#desk-settings .ps-remove,#desk-settings .ps-error{color:#b9362c}
+#desk-settings .ps-entry{display:flex;width:100%;align-items:center;gap:8px;padding:9px 5px;margin-top:7px}
+#desk-settings .ps-entry b{font-weight:550}
+#desk-settings .ps-entry small{flex:none}
+#desk-settings .ps-proposal .ps-label{overflow-wrap:anywhere}
+#desk-settings .ps-proposal+.ps-proposal{margin-top:2px}
+#desk-settings .ps-proposal .waiting{white-space:nowrap}
+#desk-settings .ps-question>.line{flex-wrap:wrap}
+#desk-settings .ps-entry>svg:last-child{width:13px;color:var(--muted)}
+#desk-settings .ps-shortcut{white-space:normal;min-height:36px;margin-top:0}
+#desk-settings .ps-shortcut+.ps-row{margin-top:12px}
+#desk-settings .ps-shortcut .ps-hint{margin-top:0}
+#desk-settings .desktop-alerts .ps-hint:empty{display:none}
+#desk-settings .desktop-alerts button{margin-top:10px;max-width:100%;white-space:normal}
+#desk-settings .desktop-alerts #desktop-scope{color:inherit}
+#desk-settings .ps-page>.ps-hint:first-child{margin-top:14px}
+/* Keep the compact track inside a larger keyboard and pointer target. */
+#desk-settings .ps-switch{appearance:none;flex:0 0 38px;width:38px;height:31px;border-radius:20px;background:var(--muted) padding-box;padding:3px;border:4px solid transparent;border-inline:0;margin:0;cursor:pointer}
+#desk-settings .ps-switch::after{content:"";display:block;width:17px;height:17px;border-radius:50%;background:var(--on);box-shadow:0 1px 3px #0002}
+#desk-settings .ps-switch:checked{background-color:var(--blue)}
+#desk-settings .ps-switch:focus-visible{outline-offset:0}
+@media(forced-colors:active){#desk-settings .ps-switch{appearance:auto;accent-color:auto}#desk-settings .ps-switch::after{display:none}}
+#desk-settings .ps-switch:checked::after{transform:translateX(15px)}
+#desk-settings .ps-switch:disabled{opacity:.5;cursor:default}
+#desk-settings .ps-roots{margin-top:16px}
+#desk-settings .ps-roots svg{color:var(--blue)}
+#desk-settings .ps-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-block:14px}
+#desk-settings .ps-metrics b{display:block;font-size:27px;font-weight:500;font-variant-numeric:tabular-nums}
+#desk-settings .ps-storage{margin-top:12px}
+#desk-settings progress{width:100%;height:10px;accent-color:var(--blue)}
+#desk-settings .ps-group>.ps-title+.ps-row,#desk-settings .ps-hint+.ps-row{margin-top:13px}
+#desk-settings .ps-actions,#desk-settings .ps-question{padding:12px var(--pad);border-top:1px solid var(--line);flex:none}
+#desk-settings .ps-actions{display:flex;align-items:center;justify-content:flex-end;gap:8px;flex-wrap:wrap}
+#desk-settings .ps-question{overflow-wrap:anywhere;max-height:55dvh;overflow:auto}
+#desk-settings .ps-question>.line{margin-top:11px}
+#desk-settings .ps-status{padding:9px var(--pad);font-size:12px;background:var(--hover);max-height:18dvh;overflow:auto;overflow-wrap:anywhere}
+#desk-settings .cw-heading{font-size:14px;font-weight:550;line-height:1.5}
+#desk-settings .cw-hint{font-size:13px;color:var(--muted);line-height:1.55}
+#desk-settings .cw-heading+.cw-hint{margin-top:5px}
+#desk-settings .cw-prefs{container-type:inline-size}
+#desk-settings .cw-field,#desk-settings .cw-controls,#desk-settings .cw-value{display:flex;align-items:center;gap:8px;min-width:0;flex-wrap:wrap}
+#desk-settings .cw-field{justify-content:space-between;margin-top:14px}
+#desk-settings .cw-field-name{font-size:13px;font-weight:500}
+#desk-settings .cw-controls{max-width:100%;justify-content:flex-end}
+#desk-settings .cw-mode{width:auto;max-width:100%;margin:0;padding:7px 9px;font-size:13px;cursor:pointer}
+#desk-settings input.cw-number:not([type=checkbox]){margin:0;padding:6px 8px;width:77px;text-align:right;font:inherit;font-variant-numeric:tabular-nums}
+#desk-settings .cw-value[data-mode=tokens] input.cw-number:not([type=checkbox]){width:115px;max-width:100%}
+#desk-settings .cw-value:empty{display:none}
+#desk-settings .cw-roles{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,252px),1fr));gap:14px}
+#desk-settings .cw-role{min-width:0;border:1px solid var(--line);border-radius:12px;padding:14px;container-type:inline-size}
+#desk-settings .cw-role .cw-heading{font-size:15px}
+#desk-settings .cw-guidance{margin-top:13px;display:grid;gap:6px}
+#desk-settings .cw-native{margin-top:12px;display:grid;grid-template-columns:minmax(0,1fr);gap:5px;padding:12px;background:var(--hover);border-radius:10px;overflow-wrap:anywhere}
+#desk-settings .cw-native:empty{display:none}
+#desk-settings .cw-native .link{justify-self:start;color:var(--blue);white-space:normal}
+#desk-settings .cw-native .cw-warning{font-size:13px;color:var(--orange)}
+@container (max-width:395px){
+  #desk-settings .cw-controls{width:100%;justify-content:flex-start}
+  #desk-settings .cw-mode{flex:1 1 128px;min-width:min(128px,100%);max-width:100%}
+  #desk-settings .cw-field{gap:5px;margin-top:13px}
+}
+#desk-settings .ps-actions:empty,#desk-settings .ps-status:empty{display:none}
+@media(prefers-color-scheme:dark){#desk-settings .ps-remove,#desk-settings .ps-error{color:#ff958c}}
+@media(max-width:554px),(max-height:550px){
+  #desk-settings .ps-heading{padding-top:12px}
+  #desk-settings .ps-header{padding:8px var(--pad)}
+  #desk-settings .ps-group{padding:13px 0}
+  #desk-settings .ps-palette{gap:3px}
+  #desk-settings .ps-hint{font-size:12px}
+}

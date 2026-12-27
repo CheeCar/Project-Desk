@@ -1,0 +1,109 @@
+.compose-row.drop-ready{border-color:var(--blue);box-shadow:0 0 0 2px var(--blue)}
+.compose-actions,.compose-files,.compose-chip,.compose-picker,.quote-actions{display:flex;align-items:center;min-width:0}
+.compose-actions{gap:4px;position:relative;container-type:inline-size}
+.compose-actions .ico,.compose-plus,.compose-recover{flex:none}
+.compose-plus{width:31px;height:31px;padding:0;background:var(--hover);border-radius:50%}
+.compose-plus svg{width:19px;height:19px}
+.compose-plus:hover:enabled,.compose-remove:hover{background:var(--line)}
+.compose-actions :is(.compose-picker,.compose-thinking,.compose-review){min-width:28px;min-height:32px}
+.compose-picker,.compose-thinking{gap:4px;border-radius:8px;padding:4px 6px;font-size:13px;font-weight:500;line-height:1.35}
+.compose-thinking{color:var(--blue);max-width:24%;flex-shrink:0}
+.compose-actions button[aria-expanded=true]{background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.compose-actions .down{width:14px;height:14px;color:var(--muted)}
+.compose-actions [aria-expanded=true] .down{transform:rotate(180deg)}
+.compose-name,.compose-level,.compose-chip bdi{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.compose-recover{color:var(--muted);padding:5px}
+.compose-comparison{display:flex;align-items:center;flex-wrap:wrap;gap:2px 12px;padding:0 5px;color:var(--muted);font-size:12px}
+.compose-comparison span{display:flex;align-items:center;gap:4px;white-space:nowrap;min-width:0;max-width:100%}
+.compose-comparison bdi{font-weight:500;color:var(--fg);overflow:hidden;text-overflow:ellipsis}
+.compose-comparison .compose-next-value,.compose-review-next,.compose-follow{color:var(--blue)}
+.compose-follow{padding:3px 4px;gap:3px}
+.compose-follow svg{width:14px;height:14px}
+.compose-actions:has(.withdraw:not([hidden])) :is(.compose-picker,.compose-thinking){display:none}
+.compose-review{flex:none;max-width:42%;gap:5px;padding:5px 7px;font-size:12px;font-weight:500;color:var(--muted)}
+.compose-review svg{width:15px;height:15px}
+.compose-review .down{width:13px;height:13px}
+.compose-review-label{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.compose-review-compact{display:none}
+.compose-review-chosen,.compose-review[aria-expanded=true]{color:var(--blue);background:color-mix(in srgb,var(--blue) 9%,var(--card))}
+.compose-review-pop{position:absolute;bottom:calc(100% + 7px);z-index:4;width:min(294px,100%);padding:5px;overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:0 5px 22px var(--shadow),0 1px 4px var(--shadow)}
+.compose-review-pop strong,.compose-review-actual{display:block;padding:4px 8px;font-size:13px}
+.compose-review-actual,.compose-review-preference{display:block;padding:2px 8px;font-size:12px;overflow-wrap:anywhere}
+.compose-review-preference{color:var(--blue);margin-bottom:4px}
+.compose-review-choice{justify-content:space-between;width:100%;padding:7px 8px;font-size:13px;text-align:start}
+.compose-review-choice[aria-pressed=false] svg{visibility:hidden}
+.compose-review-choice[aria-pressed=true]{color:var(--blue);font-weight:500}
+.compose-review-note,.compose-review-access{font-size:12px;line-height:1.5;color:var(--muted);padding:6px 8px}
+.compose-review-access{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px;border-top:1px solid var(--line);margin-top:3px}
+.compose-review-access .link{color:var(--blue);padding:3px 0}
+@container (max-width:530px){
+  .compose-actions :is(.compose-review,.compose-thinking,.compose-picker){padding-inline:4px;font-size:12px;gap:3px}
+  .compose-actions .down,.compose-review-label{display:none}
+  .compose-review-compact{display:inline;white-space:normal;overflow-wrap:anywhere}
+  .compose-actions .compose-review{max-width:34%}
+  .compose-actions .compose-thinking{max-width:22%}
+}
+@container (max-width:290px){
+  .compose-actions .compose-review{max-width:30%}
+  .compose-actions .compose-recover{padding-inline:3px}
+}
+.compose-pop{position:absolute;z-index:4;bottom:calc(100% + 7px);left:0;width:min(296px,100%);font-size:14px;text-align:start;overflow-wrap:anywhere}
+.compose-models,.compose-sub{max-height:440px;overflow-y:auto;overscroll-behavior:contain;background:var(--card);border:1px solid var(--line);border-radius:13px;box-shadow:0 5px 22px var(--shadow),0 1px 4px var(--shadow);padding:4px}
+.compose-models{display:flex;flex-direction:column}
+.compose-models>*{flex:none}
+.compose-sub{display:flex;flex-direction:column}
+.compose-sub>*{flex:none}
+.compose-sub .compose-options{flex:1 1 auto;min-height:32px;overflow-y:auto;overscroll-behavior:contain}
+.compose-pop button,.compose-source{width:100%;justify-content:flex-start;min-height:30px;padding:5px 8px;text-align:start}
+.compose-pop button:focus-visible{outline-offset:-2px}
+.compose-pop button span{min-width:0}
+.compose-pop button bdi,.compose-pop small{display:block}
+.compose-pop small,.compose-caption,.compose-note{color:var(--muted);font-size:12px;line-height:1.45;font-weight:400}
+.compose-caption,.compose-note{padding:5px 8px}
+.compose-models>.compose-choices{flex:1 1 auto;min-height:64px;overflow-y:auto;overscroll-behavior:contain}
+.compose-group+.compose-group,.compose-availability{padding-top:4px;margin-top:4px;border-top:1px solid var(--line)}
+.compose-model-row{display:flex;align-items:center;gap:4px}
+.compose-model-row .compose-choice{flex:1;min-width:0}
+.compose-pop :is(.compose-star,.compose-find,.compose-clear){width:32px;height:32px;flex:none;justify-content:center;padding:4px}
+.compose-pop .compose-star[aria-pressed=true] svg{color:var(--blue);fill:currentColor}
+.compose-pop :is(.compose-choice,.compose-effort)[aria-pressed=true],.compose-pop .composeCheck{color:var(--blue);font-weight:550}
+.compose-pop .compose-heading,.compose-source{padding:6px 8px;font-size:14px;font-weight:600}
+.compose-pop svg{color:var(--muted);width:15px;height:15px}
+.compose-pop .composeCheck{margin-inline-start:auto}
+.compose-pop .compose-source{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-block:0}
+.compose-source .compose-origin{font-weight:400}
+.compose-source .compose-provider{flex:1;min-width:0;overflow-wrap:anywhere}
+.compose-filter{display:flex;align-items:center;gap:6px;padding:0 4px 0 8px;border-radius:8px;margin:4px;background:var(--hover);min-height:34px}
+.compose-filter:focus-within{box-shadow:inset 0 0 0 2px var(--blue)}
+.compose-search::-webkit-search-cancel-button{display:none}
+.compose-filter .compose-search{min-width:0;flex:1;appearance:none;background:none;border:0;outline:none;padding:2px 0;margin:0;font-size:14px;resize:none}
+.compose-filter:focus-within svg{color:var(--blue)}
+.compose-pop .compose-availability{white-space:normal;overflow-wrap:anywhere;padding:8px 8px 5px}
+.compose-files:empty{display:none}
+.compose-files{gap:5px;flex-wrap:wrap;padding:2px}
+.compose-chip{flex:none;gap:5px;border:1px solid var(--line);padding:3px 3px 3px 9px;border-radius:11px;max-width:min(calc(50% - 3px),210px);font-size:12px}
+.compose-chip:only-child{max-width:100%}
+.compose-chip>svg{width:14px;height:14px;color:var(--accent)}
+.compose-remove{padding:4px;color:var(--muted);border-radius:50%;flex:none}
+.compose-remove svg{width:13px;height:13px}
+.quote-actions{position:absolute;z-index:2;max-width:calc(100% - 8px);padding:4px;border:1px solid var(--line);border-radius:13px;background:var(--card);box-shadow:0 3px 14px var(--shadow),0 1px 4px var(--shadow);user-select:none}
+.quote-actions button{min-width:0;line-height:1.25;padding:8px;gap:5px;font-size:12px;font-weight:500}
+.quote-actions svg{width:15px;height:15px}
+.quote-actions:before{content:"";height:15px;width:1px;background:var(--line);order:1}
+.quote-side{order:2}
+@media(max-width:400px){
+  .compose-actions{gap:2px}
+  .compose-picker{font-size:12px;padding-inline:7px;gap:4px}
+  .compose-actions .withdraw{padding-inline:5px}
+  .quote-actions button{padding-inline:6px}
+}
+@media(max-width:300px){
+  .quote-actions svg{display:none}
+  .compose-actions{flex-wrap:wrap}
+}
+@media(max-height:550px){
+  .compose-row textarea{max-height:12dvh}
+  .compose-row{gap:1px;padding-block:4px}
+  .compose-files{max-height:38px;overflow-y:auto;overscroll-behavior:contain}
+}
+.compose-review-evidence{display:block;color:var(--muted);font-size:11px;overflow-wrap:anywhere}

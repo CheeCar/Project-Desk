@@ -1,0 +1,46 @@
+/* Project file viewer. Styles stay inside the preview, including Markdown headings. */
+.desk-document{width:100%;min-width:0;max-width:100%;font-size:14px;overflow-wrap:anywhere;container-type:inline-size}
+.desk-document .dd-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px;padding:4px 0 10px}
+.desk-document .dd-tools button{color:var(--muted);border-radius:7px;font-size:12px;padding:5px 8px;gap:5px;white-space:nowrap}
+.desk-document .dd-tools button[aria-pressed=true]{color:var(--fg);font-weight:550;background:var(--active)}
+.desk-document .dd-tools svg{width:14px;height:14px}
+.desk-document .dd-tools .dd-type{font-weight:500;margin-right:5px}
+.desk-document .dd-hint{font-size:12px;line-height:1.6;color:var(--muted);margin:6px 0}
+.desk-document .dd-code{tab-size:4;border:1px solid var(--line);border-radius:10px;padding:13px 14px;background:var(--hover);margin:0;overflow:auto;overscroll-behavior-x:contain;max-width:100%;font:12.5px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;white-space:pre;overflow-wrap:normal;unicode-bidi:plaintext}
+.desk-document .dd-code code{font:inherit}
+.desk-document .dd-wrap{white-space:pre-wrap;overflow-wrap:anywhere}
+.desk-document .dd-md{line-height:1.78;user-select:text}
+.desk-document .dd-md>*{margin:0 0 14px}
+.desk-document .dd-md :is(h1,h2,h3,h4,h5,h6){font:600 14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;letter-spacing:0;margin:1.2em 0 .55em}
+.desk-document .dd-md h1{font-size:22px}
+.desk-document .dd-md h2{font-size:19px}
+.desk-document .dd-md h3{font-size:16px}
+.desk-document .dd-md h6{color:var(--muted)}
+.desk-document .dd-md>:first-child{margin-top:0}
+.desk-document .dd-md :is(strong,b){font-size:inherit;font-weight:600}
+.desk-document .dd-md :is(ul,ol){padding-left:1.7em}
+.desk-document .dd-md li+li{margin-top:3px}
+.desk-document .dd-md li::marker{color:var(--muted)}
+.desk-document .dd-md blockquote{color:var(--muted);border-left:3px solid var(--line);padding:1px 0 1px 13px;white-space:pre-wrap}
+.desk-document .dd-md :not(pre)>code{padding:2px 5px;border-radius:5px;background:var(--active);font:.92em ui-monospace,SFMono-Regular,Menlo,monospace}
+.desk-document .dd-md .dd-code{margin-block:14px}
+.desk-document .dd-lang{display:block;font:500 11px/1.4 -apple-system,BlinkMacSystemFont,sans-serif;color:var(--muted);margin-bottom:8px}
+.desk-document .dd-grid{max-width:100%;min-width:0}
+.desk-document .dd-scroll{overflow:auto;max-height:60dvh;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:10px}
+.desk-document table{width:100%;min-width:max-content;border-collapse:separate;border-spacing:0;font:13px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+.desk-document :is(th,td){min-width:5em;max-width:23em;padding:8px 12px;text-align:left;vertical-align:top;white-space:pre-wrap;overflow-wrap:anywhere;unicode-bidi:plaintext}
+.desk-document th{position:sticky;top:0;z-index:1;background:var(--active);font-weight:600}
+.desk-document td{border-top:1px solid var(--line)}
+.desk-document tbody tr:nth-child(even){background:var(--hover)}
+.desk-document tbody tr:hover{background:var(--active)}
+.desk-document .dd-right{text-align:right}
+.desk-document .dd-center{text-align:center}
+.desk-document .dd-photo{overflow:auto;max-height:68dvh;background:var(--hover);border:1px solid var(--line);border-radius:11px}
+.desk-document .dd-photo img{display:block;margin:auto;max-width:none;height:auto}
+.desk-document .dd-photo img:not([width]){max-width:100%;max-height:67dvh}
+@container (max-width:360px){
+  .desk-document .dd-tools .dd-type{display:none}
+  .desk-document .dd-tools button{padding-inline:6px}
+  .desk-document .dd-code{font-size:12px;padding:10px}
+  .desk-document :is(th,td){max-width:18em;padding:7px 9px}
+}

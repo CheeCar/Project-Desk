@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-desk-session="__DESK_SESSION__" data-desk-build="__DESK_BUILD__">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Overview · Project Desk</title>
+<link rel="stylesheet" href="/panel.css">
+</head>
+<body>
+<header id="desk-header">
+  <div class="topline">
+    <button class="project" id="project" aria-haspopup="dialog" title="Project and shortcuts" data-title="shell.project_and_shortcuts"><span id="name">Project Desk</span></button>
+    <span class="grow"></span>
+    <button class="ico" id="alerts" aria-label="Project notifications" title="Project notifications" disabled data-aria="shell.project_notifications" data-title="shell.project_notifications"></button>
+    <button class="ico" id="settings" title="Project settings" aria-label="Project settings" disabled data-aria="shell.project_settings" data-title="shell.project_settings"></button>
+    <button id="create" class="primary" disabled data-label="thread.new">New thread</button>
+  </div>
+  <div class="tabs">
+    <button class="ico" id="toggleList" aria-label="Hide list" aria-controls="list" aria-expanded="true" hidden data-aria="shell.hide_list"></button>
+    <button id="threads" aria-pressed="true" title="Project threads" data-title="shell.project_threads">Threads</button>
+    <button id="tasks" aria-pressed="false" title="Unarchived project tasks" data-title="shell.unarchived_project_tasks">Tasks</button>
+    <button id="context" aria-pressed="false" title="Files and folders · excludes originals in linked folders" data-title="shell.files_and_folders_excludes_originals_in_linked">Library</button>
+  </div>
+  <div id="filter" hidden><input type="search" placeholder="Search this view" aria-label="Search terms" id="query" data-aria="shell.search_terms" data-placeholder="shell.search_this_view_2"></div>
+  <div id="threadTools" class="line" hidden>
+    <div id="threadSearch" class="line"><input type="search" id="findThread" placeholder="Search threads" aria-label="Search threads" autocomplete="off" data-aria="shell.search_threads" data-placeholder="shell.search_threads"></div>
+    <select id="scope" aria-label="Filter threads" data-aria="shell.filter_threads">
+      <option value="all" data-label="shell.all">All</option><option value="active" data-label="shell.unresolved">Unresolved</option>
+      <option value="unlinked" data-label="shell.no_linked_tasks">No linked tasks</option>
+      <option value="review" data-label="shell.in_review">In review</option><option value="landing" data-label="shell.awaiting_merge">Awaiting merge</option>
+      <option value="resolved" data-label="shell.resolved">Resolved</option><option value="archived" data-label="shell.archived">Archived</option>
+    </select>
+  </div>
+</header>
+<section id="projectState" hidden role="status"></section>
+<section id="error" hidden role="alert"></section>
+<main><div id="list" aria-label="Project overview" data-aria="shell.project_overview" data-label="shell.loading_project">Loading project…</div><section id="detail" hidden aria-label="Details" data-aria="shell.details"></section></main>
+<footer><button id="status" title="Project and shortcuts" data-title="shell.project_and_shortcuts_2" data-label="shell.connecting">Connecting</button><span class="grow"></span><button id="slots" title="View concurrency and running tasks" hidden data-title="shell.view_concurrency_and_running_tasks"></button><span id="lead"></span></footer>
+<dialog id="dialog" closedby="none" aria-labelledby="dialogTitle"><form id="form">
+  <div class="line"><strong id="dialogTitle"></strong><span class="grow"></span><button type="button" class="ico" id="cancel" aria-label="Close" data-aria="shell.close"></button></div>
+  <div id="content"></div>
+  <p id="hint" role="status"></p>
+  <div class="line"><span class="grow"></span><button type="button" class="action" id="dismiss" data-label="shell.cancel">Cancel</button><button class="primary" id="submit" aria-describedby="hint" data-label="shell.save">Save</button></div>
+</form></dialog>
+<div id="toast" hidden role="status"></div>
+<dialog id="threadMenu" aria-label="Thread actions" data-aria="shell.thread_actions"></dialog>
+<dialog id="coordination"></dialog>
+<dialog id="start" aria-label="Get started" data-aria="shell.get_started"></dialog>
+<script src="/panel.js"></script>
+</body></html>

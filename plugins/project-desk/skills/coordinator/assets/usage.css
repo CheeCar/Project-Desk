@@ -1,0 +1,73 @@
+#desk-settings .du-usage{font-variant-numeric:tabular-nums;container-type:inline-size}
+.du-hint,.du-feedback,.du-table small{display:block;color:var(--muted);font-size:12px;line-height:1.55}
+.du-error{color:var(--accent)}
+.du-sum{margin:8px 0 7px}
+.du-sum .du-count{font-size:19px;font-weight:500}
+.du-count{white-space:nowrap;color:var(--fg)}
+.du-usage svg.du-chart{display:block;width:100%;height:9px;border-radius:7px;overflow:hidden}
+.du-input{--du-color:#3684dd}
+.du-output{--du-color:#e56e38}
+.du-reasoning{--du-color:#0d9b88}
+.du-cached{--du-color:#e6a528}
+.du-other{--du-color:#989693}
+.du-chart rect{fill:var(--du-color)}
+.du-legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:12px 0;color:var(--muted);font-size:12px}
+.du-legend>div{display:flex;gap:6px;align-items:center}
+.du-dot{display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--du-color)}
+.du-table{border-collapse:collapse;table-layout:fixed;width:100%;margin:22px 0 8px;text-align:right}
+.du-table :is(th,td){padding:9px 0;vertical-align:middle;border-bottom:1px solid var(--line)}
+.du-table th{font-weight:500;color:var(--muted);white-space:nowrap}
+.du-table :is(th,td):first-child{text-align:left;overflow-wrap:anywhere;padding-right:5px}
+.du-table th:last-child{width:55px}
+.du-table th:nth-last-child(2){width:76px}
+.du-table th:nth-last-child(3):not(:first-child){width:41px}
+.du-table small{margin-top:2px}
+.du-open{text-align:left;justify-content:flex-start;margin:0;padding:0;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.du-open:hover{text-decoration-color:currentColor;background:transparent}
+.du-by{margin:16px 0;display:grid;grid-template-columns:minmax(0,1fr);gap:8px;overflow-wrap:anywhere}
+.du-tabs{display:flex;gap:3px;background:var(--hover);padding:3px;border-radius:9px}
+.du-tabs button{flex:1;min-width:0;justify-content:center;white-space:normal;font-size:13px;padding:6px 2px}
+.du-tabs button[aria-pressed=true]{background:var(--card);box-shadow:0 1px 3px #0002}
+.du-groups{min-width:0}
+.du-period{margin:12px 0}
+.du-report .du-tabs button{min-height:32px}
+.du-trend{display:grid;gap:6px;font-size:13px;margin-block:10px}
+.du-day{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;font-variant-numeric:tabular-nums}
+.du-day time{font-size:12px}
+#desk-settings .du-day progress{width:100%;min-width:0;height:9px;accent-color:var(--blue)}
+.du-report summary{cursor:pointer;min-height:28px;overflow-wrap:anywhere}
+.du-secondary{border-block-start:1px solid var(--line);margin-block:4px}
+.du-secondary>summary,.du-more-days>summary{padding-block:8px;color:var(--blue);font-size:13px}
+.du-secondary .du-table,.du-secondary .du-quota{margin-top:0}
+.du-secondary .du-quota{padding:0;border:0}
+.du-report .du-hint{overflow-wrap:anywhere}
+.du-report .du-hint .du-count{display:inline-block}
+.du-report .du-table th{white-space:normal;overflow-wrap:anywhere}
+.du-report .du-table td{overflow-wrap:anywhere}
+.du-report .du-table .du-count{font-size:13px}
+.du-item{border-bottom:1px solid var(--line);padding:9px 0;font-size:13px}
+.du-item summary{display:flex;gap:8px;align-items:baseline}
+.du-item summary:before{content:"›";color:var(--muted)}
+.du-item[open] summary:before{transform:rotate(90deg)}
+.du-item summary .du-count{margin-left:auto}
+.du-item .du-hint{margin:4px 0}
+.du-turn{padding:8px;margin-top:6px;border-radius:7px;background:var(--hover);font-size:12px}
+.du-item .du-open{white-space:normal}
+.du-residual{padding:7px 0}
+.du-coverage{margin:6px 0 2px;font-size:13px;font-weight:550}
+.du-unknown>summary{padding:10px 0;color:var(--muted);font-size:13px}
+.du-id summary{justify-content:start;color:var(--muted)}
+.du-id code{user-select:all;font-size:11px;overflow-wrap:anywhere}
+.du-quota{margin-top:22px;padding-top:16px;border-top:1px solid var(--line)}
+.du-quota .ps-title{margin-bottom:4px}
+.du-window{margin-top:14px}
+#desk-settings .du-window progress{display:block;height:8px;margin:6px 0}
+@container (max-width:335px){
+  .du-tabs:not(.du-period){flex-wrap:wrap}
+  .du-tabs:not(.du-period) button{flex:1 1 42%;overflow-wrap:anywhere}
+  .du-table{font-size:12px}
+  .du-table th:last-child{width:46px}
+  .du-table th:nth-last-child(2){width:64px}
+  .du-table th:nth-last-child(3):not(:first-child){width:31px}
+  .du-legend{gap:6px 12px}
+}

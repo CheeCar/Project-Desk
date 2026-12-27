@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "description": "Open a local project dashboard to manage threads, tasks, files, schedules, usage, and backups. Review repository changes and checks within the selected project.",
+  "extensions": {
+    "com.openai": {
+      "hooks": "./hooks/hooks.json"
+    }
+  },
+  "name": "project-desk",
+  "version": "0.50.0"
+}
