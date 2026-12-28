@@ -76,7 +76,7 @@ def client(process, experimental=False, deadline=None):
         return answer["result"]
 
     send("initialize", {"clientInfo": {"name": "project_desk", "title": "Project Desk",
-                        "version": "0.50.0"},
+                        "version": "0.50.1"},
                         "capabilities": {"experimentalApi": experimental}}, 1)
     send("initialized", {})
     return send

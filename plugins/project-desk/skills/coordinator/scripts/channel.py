@@ -31,7 +31,7 @@ class Pipe:
         self.reader.start()
         try:
             self.call("initialize", dict(clientInfo=dict(name="project_desk",
-                title="Project Desk", version="0.50.0"), capabilities={"experimentalApi": True}))
+                title="Project Desk", version="0.50.1"), capabilities={"experimentalApi": True}))
             self.write(dict(method="initialized", params={}))
         except Exception:
             self.close()

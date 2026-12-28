@@ -131,6 +131,8 @@ def _preserve(db, owner, target):
     thread_pair.revoke(db)
     import thread_lifecycle
     thread_lifecycle.revoke(db)
+    import review_batches
+    review_batches.clear(db)
     lead_wake.revoke(db)
     lead_wake.lead_reports.revoke(db)
     quiesce.freeze(db, owner)

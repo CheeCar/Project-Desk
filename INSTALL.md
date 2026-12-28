@@ -23,9 +23,11 @@ Close any editor that could change your Codex settings. Preview the installation
 python3 -I -B install.py install --with-entry
 ```
 
-Review the profile, CLI, cache, and recovery paths. The optional entry skill lets you open or enable Project Desk from any project conversation. To skip it, omit `--with-entry` from both commands.
+Review the profile, CLI, cache, and recovery paths. The optional entry skill lets you open or enable Project Desk from any project conversation. For a new installation without it, omit `--with-entry` from both install commands. Use `check --with-entry` to check that choice in advance. An existing install keeps its entry setting. If it lacks the requested entry skill, `check` and `install` stop even when `verify` succeeds. Follow [Migration](#migration) to change the selection.
 
-The installer adds the local marketplace and `enabled = false` to `~/.codex/config.toml`. Existing project overrides still apply. It saves private recovery copies under `~/.codex/.project-desk-setup/`. These can contain credentials.
+The installer runs native plugin setup in a disposable profile. It checks the disabled setting there, then adds the local marketplace and `enabled = false` to `~/.codex/config.toml`. Existing project overrides still apply. Keep private recovery copies under `~/.codex/.project-desk-setup/` confidential. They can contain credentials.
+
+Setup and removal require macOS atomic file exchange or exclusive moves. A concurrent save can leave its actual file in the printed recovery directory and the proposed settings active. If setup stops, close other writers and follow [Interrupted setup](RECOVERY.md#interrupted-setup) before retrying.
 
 When the preview matches your choices, apply and verify.
 

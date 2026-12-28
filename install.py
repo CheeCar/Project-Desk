@@ -1,5 +1,6 @@
 """Check, install, verify, or uninstall Project Desk on macOS."""
 import argparse
+import ctypes
 import fcntl
 import hashlib
 import json
@@ -33,6 +34,8 @@ UNSAFE = "Unexpected path, owner, permissions, or link. Check the selected locat
 STALE = "The files changed. Stop other writers and run the check again."
 INVALID = "Incomplete local package. Extract the complete release, including the hidden .agents folder."
 CHECK = "The local CLI could not verify a matching installation in the temporary profile."
+PUBLICATION = ("Settings changed or publication could not be verified. Stop all writers. Keep the current "
+               "profile and the printed recovery directory. See Interrupted setup in RECOVERY.md.")
 
 
 class Stop(Exception):
@@ -153,16 +156,18 @@ def profile():
     return path
 
 
-def config(home):
-    path = home / CONFIG
+def config(home, name=CONFIG):
+    path = home / name
     if not exists(path):
         return None
+    initial = path.lstat()
     raw = read(path)
     info = path.lstat()
+    require(os.path.samestat(initial, info) and initial.st_ctime_ns == info.st_ctime_ns, STALE)
     mode = stat.S_IMODE(info.st_mode)
     require(mode & 0o200, "Personal settings are read-only. No changes made.")
     parse(raw)
-    return raw, mode, info.st_dev, info.st_ino, info.st_ctime_ns
+    return raw, mode, info.st_dev, info.st_ino, info.st_mtime_ns, info.st_ctime_ns
 
 
 def raw(snapshot):
@@ -233,7 +238,7 @@ def prepare(binary, release):
         matches = [r for r in listing["installed"] if r.get("pluginId") == PLUGIN]
         require(len(matches) == 1 and matches[0].get("installed") is True
                 and matches[0].get("version") == release["version"]
-                and matches[0].get("enabled", False) is False, CHECK)
+                and matches[0].get("enabled") is False and read(path) == block.encode(), CHECK)
         return block.encode()
 
 
@@ -246,24 +251,49 @@ def write_new(path, data, mode=0o600):
         os.fsync(stream.fileno())
 
 
+def _publish(source, target, *, exchange):
+    """Use the macOS filesystem operation or stop. Never fall back to replacing a file."""
+    rename = getattr(ctypes.CDLL(None, use_errno=True), "renamex_np", None)
+    require(rename is not None, PUBLICATION)
+    rename.argtypes = (ctypes.c_char_p, ctypes.c_char_p, ctypes.c_uint)
+    rename.restype = ctypes.c_int
+    # sys/stdio.h defines RENAME_SWAP and RENAME_EXCL.
+    if rename(os.fsencode(source), os.fsencode(target), 0x02 if exchange else 0x04):
+        raise Stop(PUBLICATION)
+
+
 def change(home, before, after, work):
-    """Publish one validated edit. A concurrent writer keeps its own file."""
+    """Keep both sides of the publication, including a racing writer's actual file."""
+    path = home / CONFIG
+    incoming = work / "exchange"
+    proposed = None
     if after is not None:
         require(len(after) <= MAX_CONFIG, UNSAFE)
         parse(after)
-        write_new(work / "next", after, before[1] if before else 0o600)
-    require(config(home) == before, STALE)
-    path = home / CONFIG
-    if after is None:
-        os.rename(path, work / "removed")
-    elif before:
-        os.replace(work / "next", path)
-    else:
-        os.link(work / "next", path)
-        (work / "next").unlink()
-    result = config(home)
-    require((result[0] if result else None) == after, STALE)
-    return result
+        write_new(work / "config.proposed", after)
+        write_new(incoming, after, before[1] if before else 0o600)
+        proposed = config(work, incoming.name)
+    require(config(home) == before, PUBLICATION)
+    try:
+        if after is None:
+            displaced = work / "removed"
+            _publish(path, displaced, exchange=False)
+        else:
+            displaced = incoming
+            _publish(incoming, path, exchange=before is not None)
+        # A rename changes ctime. Compare bytes, permissions, device, inode and mtime.
+        # Do not roll back over a later save, even if it is different from both versions.
+        if before is not None:
+            actual = config(work, displaced.name)
+            require(actual is not None and actual[:-1] == before[:-1], PUBLICATION)
+        current = config(home)
+        if proposed is None:
+            require(current is None, PUBLICATION)
+        else:
+            require(current is not None and current[:-1] == proposed[:-1], PUBLICATION)
+        return current
+    except (Stop, OSError, RuntimeError):
+        raise Stop(PUBLICATION) from None
 
 
 def places(release):
@@ -421,6 +451,9 @@ def main(args=None):
             require(receipt, "No managed installation found.")
             print("Managed files and settings verified.")
             return 0
+        if receipt and opts.action in ("check", "install") and opts.with_entry and not with_entry:
+            raise Stop("The current installation is valid but has no entry skill. Adding it requires "
+                       "a separate removal and installation. See Migration in INSTALL.md.")
         if opts.action == "check":
             print("Already installed and verified." if receipt else "Ready for a local installation.")
             return 0
@@ -430,7 +463,6 @@ def main(args=None):
                 return 0
             print("Remove the managed settings block and move matched files into private recovery storage.")
         elif receipt:
-            require(not opts.with_entry or with_entry, CONFLICT)
             print("Already installed and verified. Nothing changed.")
             return 0
         if not opts.apply:

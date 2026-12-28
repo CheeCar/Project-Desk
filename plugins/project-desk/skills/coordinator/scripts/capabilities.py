@@ -153,7 +153,7 @@ def _runtime():
                         return reply
 
                 init = call("initialize", dict(clientInfo=dict(name="project_desk", title="Project Desk",
-                            version="0.50.0"), capabilities=dict(experimentalApi=True)), 1)
+                            version="0.50.1"), capabilities=dict(experimentalApi=True)), 1)
                 if "error" in init:
                     return result
                 agent = init["result"]["userAgent"]

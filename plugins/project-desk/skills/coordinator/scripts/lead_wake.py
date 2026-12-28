@@ -20,6 +20,7 @@ import ledger
 import live
 import operations
 import relay
+import review_batches
 import threads
 import wake_binding as binding
 
@@ -48,6 +49,7 @@ def _version(db):
 
 def revoke(db, current=None):
     """Discard both the grant and its private cursor on restoration or transfer."""
+    review_batches.invalidate(db,retire=True)
     prior=max(_version(db),_version(current))
     if prior or ledger.meta(db,KEY) is not None:
         ledger.put(db,VERSION,str(prior+1))
@@ -158,6 +160,7 @@ class LeadWake:
         self.note=""
         self.enabled=self.always=self.suspended=False
         self.saved=None
+        self.batch_checks={}
         self.rebind=None
         self.reports=False
 
@@ -363,12 +366,17 @@ class LeadWake:
             except ValueError:
                 self.stop()
                 return []
+            now=time.monotonic()
+            self.batch_checks={k:v for k,v in self.batch_checks.items() if v>now}
             items=[]
             for item in _pending(db,self.owner,self.after):
                 kind,number,sender,task=item
                 seen=(db.execute("SELECT 1 FROM desk_lead_attempts WHERE kind=? AND number=?",
                                  (kind,number)).fetchone() if self.always else (kind,number) in self.seen)
                 if seen or sender==self.owner:
+                    continue
+                part=review_batches.part(db,item[:2])
+                if part and (part["ticket"] or part["posted"] or part["batch"] in self.batch_checks):
                     continue
                 try:
                     if verified is None:
@@ -392,6 +400,8 @@ class LeadWake:
 
     def tick(self,server,scheduler):
         gate=server.lifecycle
+        if self.enabled:
+            review_batches.verify_consumption(server,scheduler,self)
         with self.lock:
             if not self._on() and not self.reports:
                 return
@@ -404,6 +414,9 @@ class LeadWake:
             if not scheduler._current(gate):
                 return
             with closing(ledger.connect()) as db:
+                selection=receipt=None
+                grouped=False
+                checked=set()
                 report=lead_reports.grant(db) if self.reports else None
                 candidates=lead_reports.candidates(db,server,report) if report else []
                 if candidates:
@@ -411,8 +424,12 @@ class LeadWake:
                 else:
                     report=None
                     candidates=self._candidates(db,server,serial)
-                    if not candidates:
+                    receipt=review_batches.finished(db,serial) if self._on() else None
+                    if receipt and receipt["batch"] in self.batch_checks:
+                        receipt=None
+                    if not candidates and not receipt:
                         return
+                    grouped=review_batches.exists(db)
                     project,always=self.project,self.always
         finally:
             gate.lock.release()
@@ -425,13 +442,28 @@ class LeadWake:
                 verified=threads._list(send,Path.cwd(),owner=owner)
                 actual=_project_id(verified.account_project) if always else verified.account_project
                 if ((project is not ... and actual!=project)
-                        or not any(item[2] in verified for item in candidates)):
+                        or (not receipt and not any(item[2] in verified for item in candidates))):
                     self._report(serial,OFFLINE)
                     return
                 baseline=_idle(send,owner,verified.account_project)
                 if baseline is None:
                     self._report(serial,BUSY)
                     return
+                if grouped:
+                    with closing(ledger.connect()) as db:
+                        selection=review_batches.plan(db,[i for i in candidates if i[2] in verified],receipt)
+                    if selection:
+                        try:
+                            checked=review_batches.screen(server,scheduler,self,serial,selection,send,verified,baseline)
+                        except (ValueError,KeyError,TypeError,AttributeError,RuntimeError,OSError,EOFError):
+                            # Keep ambiguous groups on hold without starving other feeds.
+                            with self.lock:
+                                if self.serial==serial:
+                                    self.batch_checks[selection[0]]=time.monotonic()+60
+                                    self.note=UNCONFIRMED
+                            return
+                        if not checked:
+                            return
                 # A busy desktop writer is the only queue fallback. Never
                 # try a second submission after a failed or uncertain start.
                 run=_ReviewTurn(owner)
@@ -462,7 +494,12 @@ class LeadWake:
                                    else self._candidates(db,server,serial,current))
                             for item in ready:
                                 if item in candidates:
-                                    self._deliver(db,serial,owner,item,baseline,send,run,server,current,report)
+                                    if not selection and review_batches.part(db,item[:2]):
+                                        continue
+                                    group=(review_batches.group(db,ready,item,checked,current) if selection else [])
+                                    if selection and not group:
+                                        continue
+                                    self._deliver(db,serial,owner,item,baseline,send,run,server,current,report,group)
                                     return
                     finally:
                         gate.lock.release()
@@ -472,8 +509,8 @@ class LeadWake:
         except (ValueError,OSError,EOFError,KeyError,TypeError,AttributeError,RuntimeError,sqlite3.Error):
             self._report(serial,OFFLINE)
 
-    def _deliver(self,db,serial,owner,item,baseline,send,run,server,current,report=None):
-        if not report:
+    def _deliver(self,db,serial,owner,item,baseline,send,run,server,current,report=None,group=None):
+        if not report and not group:
             text=_prompt(item,db,desktop=run is None)
         operations.ensure(db,owner,owner)
         with self.lock:
@@ -487,9 +524,10 @@ class LeadWake:
             # A missing proof holds a slot until native settlement determines
             # the queue is empty and the turn is idle, then reports uncertainty.
             key=operations.identity(owner)
+            scope=review_batches.SCOPE if group else "report" if report else ""
             slot=db.execute("""INSERT INTO desk_activity(owner,worker,source,state,scope,
                         automatic,queuedStamp,created) VALUES(?,?,'lead-wake','queued',?,0,?,?)""",
-                        (key,key,"report" if report else "",baseline,int(time.time()))).lastrowid
+                        (key,key,scope,baseline,int(time.time()))).lastrowid
             # Spend once before crossing the transport boundary, even if the
             # reply is lost. A new permit starts after the current high-water marks.
             pending_note=UNCONFIRMED if run is not None else UNKNOWN
@@ -502,11 +540,16 @@ class LeadWake:
                 slots=operations.capacity(db,owner)
                 if not held or slots.used>slots.limit:
                     return
-            elif self.always:
+            elif self.always or group:
+                if group:
+                    text,ticket=review_batches.reserve(db,group,slot,self)
                 # Spend the unique attempt and take capacity in the same durable
                 # transaction, before turn/start or queue/add can possibly run.
-                db.execute("INSERT INTO desk_lead_attempts VALUES (?,?,?)",(*item[:2],pending_note))
+                if self.always:
+                    db.execute("INSERT INTO desk_lead_attempts VALUES (?,?,?)",(*item[:2],pending_note))
                 db.commit()
+                if not self.always:
+                    self.seen.update(source[:2] for source,_ in group)
                 self.used+=1
                 self.note=pending_note
                 db.execute("BEGIN IMMEDIATE")
@@ -519,8 +562,17 @@ class LeadWake:
                         or not held or slots.used>slots.limit
                         or item not in _pending(db,owner,self.after)):
                     return
-                relay.active(db,item[2],current)
-                ledger.check_handover(db,item[2],item[3])
+                if group:
+                    if not self.always and (time.time()>=self.until or time.monotonic()>=self.deadline
+                            or self.revision!=ledger.meta(db,"project-revision")):
+                        return
+                    pending=set(_pending(db,owner,self.after))
+                    if any(source not in pending for source,_ in group):
+                        return
+                    review_batches.claimed(db,group,ticket,current)
+                else:
+                    relay.active(db,item[2],current)
+                    ledger.check_handover(db,item[2],item[3])
             else:
                 self.seen.add(item[:2])
                 self.used+=1
@@ -529,6 +581,8 @@ class LeadWake:
             if report:
                 lead_reports.received(db,slot,"started" if note==STARTED else "queued")
                 return
+            if group:
+                review_batches.received(db,slot,"started" if note==STARTED else "queued")
             if self.always:
                 db.execute("UPDATE desk_lead_attempts SET outcome=? WHERE kind=? AND number=?",
                            (note,*item[:2]))
@@ -544,7 +598,7 @@ class LeadWake:
                 data=live.input_data(text)
                 response=send("thread/queue/add",dict(threadId=owner,**data),204)
                 result=response["queuedSubmission"]
-                if report and (response.get("threadId",owner)!=owner or result.get("input")!=data["input"]):
+                if (report or group) and (response.get("threadId",owner)!=owner or result.get("input")!=data["input"]):
                     return
             if result["clientUserMessageId"]!=data["clientUserMessageId"] or result.get("threadId",owner)!=owner:
                 return

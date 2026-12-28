@@ -246,6 +246,9 @@ class Scheduler:
                 db.commit()
                 operations.initialize(db,self.server)
                 if getattr(self.server,"lead_wake",None):
+                    import review_batches
+                    if ledger.meta(db,review_batches.EVIDENCE):
+                        review_batches.invalidate(db)
                     self.server.lead_wake.restore(db,self.server)
         self.thread.start()
 

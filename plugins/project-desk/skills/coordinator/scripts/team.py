@@ -118,6 +118,8 @@ def run(db,args):
             else:
                 target = args.target
             req.update(kind=args.kind,target=target)
+            if getattr(args,"batch",None) is not None:
+                req["batch"]=args.batch
         elif args.command=="configure":
             req.update(depends=args.depends,paths=args.path)
         else:
@@ -156,6 +158,7 @@ def main(argv):
             continue
         if command=="send":
             cmd.add_argument("task",type=int)
+            cmd.add_argument("--batch",metavar="REF")
             cmd.add_argument("target",help=_local_text('team.main_6'))
             cmd.add_argument("kind",choices=["ask","assign","decision","handoff","progress","block","submit"])
         else:

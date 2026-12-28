@@ -13,6 +13,7 @@ import ledger
 import membership
 import portable
 import relay
+import review_batches
 import threads
 
 
@@ -52,6 +53,7 @@ def forget(db, tid, deleted):
 
 def restore(current, db):
     """Invalidate old requests and never recycle a number visible to a pre-restore client."""
+    review_batches.clear(db)
     if _exists(db):
         db.execute("UPDATE desk_reviews SET state='returned', decided=CURRENT_TIMESTAMP,\n                      reply='{}' WHERE state='pending'".format(_local_text('reviews.restore').replace("'", "''")))
     if _exists(current):
@@ -165,7 +167,7 @@ def _write(db, verified):
     return relay.active(db, ledger.actor(), verified)
 
 
-def submit(db, verified, text, key):
+def submit(db, verified, text, key, *, batch=None):
     sender = _write(db, verified)
     if sender == ledger.meta(db, "coordinator"):
         raise ValueError(_local_text('reviews.submit'))
@@ -180,6 +182,7 @@ def submit(db, verified, text, key):
     if old:
         if old["text"] != text:
             raise ValueError(_local_text('reviews.submit_4'))
+        review_batches.bind(db, verified, batch, 'review', old['id'], sender, replay=True)
         return _find(db, old["id"])
     if db.execute("SELECT 1 FROM desk_reviews WHERE sender=? AND state='pending'", (sender,)).fetchone():
         raise ValueError(_local_text('reviews.submit_3'))
@@ -193,6 +196,7 @@ def submit(db, verified, text, key):
         activity,turn=runs[0]["id"],runs[0]["turn"]
     row = db.execute("INSERT INTO desk_reviews(sender,nonce,text,meterActivity,meterTurn) VALUES(?,?,?,?,?)",
                      (sender,nonce,text,activity,turn))
+    review_batches.bind(db, verified, batch, 'review', row.lastrowid, sender)
     return _find(db, row.lastrowid)
 
 
@@ -233,6 +237,8 @@ def process(db, server, request):
 
 def run(db, args):
     ledger.check_root(db)
+    if args.command == 'batch':
+        return review_batches.create(db, args)
     actor, owner = ledger.actor(), ledger.meta(db, "coordinator")
     writing = args.command in ("submit", "approve", "return")
     if writing:
@@ -252,7 +258,7 @@ def run(db, args):
             raise ValueError(_STALE)
         relay.active(db, actor, verified)
         if args.command == "submit":
-            return submit(db, verified, args.text, args.key)
+            return submit(db, verified, args.text, args.key, batch=getattr(args, 'batch', None))
         if args.command in ("approve", "return"):
             return decide(db, verified, args.id, args.command, args.text)
         sender = None if actor == owner else actor
@@ -270,6 +276,13 @@ def main(argv):
     cmd = sub.add_parser("submit", help=_local_text('reviews.main'), allow_abbrev=False)
     cmd.add_argument("text")
     cmd.add_argument("--key", required=True, help=_local_text('reviews.main_2'))
+    cmd.add_argument("--batch", metavar="REF")
+    group = sub.add_parser("batch", allow_abbrev=False, help="Group explicit assignments for review reminders.")
+    group.add_argument("--key", required=True)
+    group.add_argument("--worker", action="append", default=[], metavar="THREAD")
+    group.add_argument("--task", action="append", default=[], type=int)
+    for name in ("digest", "inspect-batch"):
+        sub.add_parser(name, allow_abbrev=False).add_argument("ref")
     sub.add_parser("list", help=_local_text('reviews.main_3'))
     sub.add_parser("show", help=_local_text('reviews.main_8')).add_argument("id", type=int)
     inspect_cmd = sub.add_parser("inspect", help=_local_text('reviews.main_4'), allow_abbrev=False)
@@ -281,7 +294,9 @@ def main(argv):
         cmd.add_argument("text", help=_local_text('reviews.main_7'))
     args = parser.parse_args(argv)
     try:
-        if args.command == "inspect":
+        if args.command in ("digest", "inspect-batch"):
+            result = review_batches.inspect(args.ref, automatic=args.command == "inspect-batch")
+        elif args.command == "inspect":
             result = inspect(args.id, args.task)
         else:
             with closing(ledger.connect()) as db:

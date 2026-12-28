@@ -84,8 +84,9 @@ Rescue can discard newer records, detach workers, and lose access to Keep Lists 
 Stop profile changes. Preserve `~/.codex/.project-desk-setup/` and the current profile separately. Backups may contain credentials.
 
 1. Compare the account, `CODEX_HOME`, release path, and `pending.json` with the named recovery directory. A matching `finished.json` records completion.
-2. Compare `config.before`, the managed settings block, cache, entry skill, and receipt. Preserve unrelated changes and unknown files. For removal, compare both active and retired copies.
-3. Reconcile only files the profile owner can verify. Keep the recovery copy. Run [`check`](INSTALL.md#check-your-setup) for a clean profile or [`verify`](INSTALL.md#install) for an intact installation. Stop if ownership remains unclear.
+2. Compare the live settings with `config.before` (if a file existed) and `config.proposed` (if writing a file). Check `exchange` too. Before an atomic swap it holds the proposal. Afterward it holds the actual displaced file, which can contain a newer save. Removal of the last block can move the whole file to `removed`. An exclusive create leaves a competing new file in place.
+3. Keep every version. The proposal may be active even after a conflict. Reconcile unrelated edits in a separate private copy. Verify the managed block, cache, entry skill, and receipt against the same release. For removal compare active and retired copies. Never blindly restore the preimage over later saves.
+4. With the profile owner's confirmation, finish or reverse only the verified steps. Keep the personal plugin default off and retain project overrides. Move `pending.json` into the private recovery folder only after the profile and receipt agree. Keep unknown files and stop if anything is unclear. Run [`check`](INSTALL.md#check-your-setup) for a clean profile or [`verify`](INSTALL.md#install) for an intact installation.
 
 ## Recover a failed run
 

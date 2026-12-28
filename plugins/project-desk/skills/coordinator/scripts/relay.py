@@ -151,7 +151,10 @@ def process(db, actor, verified, req):
     if (os.getenv("CODEX_THREAD_ID") and actor!=ledger.actor()) or (not os.getenv("CODEX_THREAD_ID") and actor!=lead):
         raise ValueError(_local_text('relay.process_2'))
     active(db,actor,verified)
-    if set(req)-{"op","action","task","revision","nonce","target","message","kind","text","file","paths","depends"}:
+    if set(req)-{"op","action","task","revision","nonce","target","message","kind","text","file","paths","depends","batch"}:
+        raise ValueError(_local_text('relay.process_3'))
+    if "batch" in req and (actor==lead or req.get("action")!="send" or req.get("kind")!="submit"
+                           or req.get("target")!=lead or not isinstance(req["batch"],str)):
         raise ValueError(_local_text('relay.process_3'))
     number = identifier(req.get("task"))
     action, nonce = req.get("action"),req.get("nonce")
@@ -275,5 +278,8 @@ def process(db, actor, verified, req):
     if action == "approve":
         import thread_lifecycle
         thread_lifecycle.approved(db, assigned, parent["id"], number)
+    if "batch" in req:
+        import review_batches
+        review_batches.bind(db,verified,req["batch"],"submit",mid,actor,number)
     return _summary(get(db,mid))
 

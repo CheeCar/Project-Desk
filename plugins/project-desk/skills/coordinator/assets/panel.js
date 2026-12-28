@@ -559,7 +559,7 @@ const origins=new WeakMap()
 const pageScope=()=>JSON.stringify([data?.root,data?.coordinator,data?.away?.scope,coordinatorView()])
 function serviceStatus(board){
   $('status').className=''
-  $('status').replaceChildren(icon('shield'),deskMessage('panel.local_project')+' · v0.50.0')
+  $('status').replaceChildren(icon('shield'),deskMessage('panel.local_project')+' · v0.50.1')
   $('status').title=roleName(board)
 }
 function visit(item){
@@ -1632,7 +1632,7 @@ function projectInfo(){
       item('chain','lead-handoff.coordinator_handoff',()=>window.leadHandoff.open()))
     more.append(...deskLifecycle.shortcuts())
   }
-  form(deskMessage('shell.overview')+' · v0.50.0',[
+  form(deskMessage('shell.overview')+' · v0.50.1',[
     data&&el('small','',roleName()),
     data&&!manage?el('p','',deskMessage('panel.browse_the_project_and_its_files_continue')):null,
     data&&options,

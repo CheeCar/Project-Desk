@@ -45,6 +45,11 @@ Open task #17 to see which thread owns the review, then compare the card with th
 | [Backups and recovery](RECOVERY.md) | Back up a board, reconnect after an upgrade, or restore a project. |
 | [Privacy](PRIVACY.md) | See what stays on your Mac and what can leave it. |
 | [Security](SECURITY.md) | Protect access and report a vulnerability privately. |
+| [Changelog](CHANGELOG.md) | Check what was added or fixed in each release. |
+
+## Acknowledgments
+
+Project Desk was developed with assistance from ChatGPT (OpenAI).
 
 ## License
 
